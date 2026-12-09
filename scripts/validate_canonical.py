@@ -39,11 +39,11 @@ def parse_frontmatter(content: str) -> Dict[str, Any]:
             if not v or v in (">", "|"):
                 if idx < len(cleaned) and cleaned[idx][0] > base_indent:
                     c_ind = cleaned[idx][0]
-                    if cleaned[idx][1].startswith("- ") or ":" in cleaned[idx][1]:
+                    if v not in (">", "|") and (cleaned[idx][1].startswith("- ") or ":" in cleaned[idx][1]):
                         res[k], idx = parse_block(idx, c_ind)
                     else:
                         txt = []
-                        while idx < len(cleaned) and cleaned[idx][0] >= c_ind and not cleaned[idx][1].startswith("- ") and ":" not in cleaned[idx][1]:
+                        while idx < len(cleaned) and cleaned[idx][0] >= c_ind and not cleaned[idx][1].startswith("- "):
                             txt.append(cleaned[idx][1]); idx += 1
                         res[k] = " ".join(txt)
                 else: res[k] = "" if v in (">", "|") else {}

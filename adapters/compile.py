@@ -130,7 +130,7 @@ def clean_adapters(base_dir: Path):
     """Removes all generated adapter directories and files."""
     targets = [
         base_dir / ".agents",
-        base_dir / ".claude",
+        base_dir / ".claude" / "commands" / "orchestrator.md",
         base_dir / ".cursor",
         base_dir / ".github" / "copilot-instructions.md"
     ]
@@ -144,6 +144,11 @@ def clean_adapters(base_dir: Path):
             target.unlink()
             print(f"  [REMOVED FILE] {target}")
             removed += 1
+    # Remove .claude/commands/ if empty after removing the generated file
+    claude_commands_dir = base_dir / ".claude" / "commands"
+    if claude_commands_dir.exists() and not any(claude_commands_dir.iterdir()):
+        claude_commands_dir.rmdir()
+        print(f"  [REMOVED EMPTY DIR] {claude_commands_dir}")
     # Remove .github if empty
     gh_dir = base_dir / ".github"
     if gh_dir.exists() and not any(gh_dir.iterdir()):

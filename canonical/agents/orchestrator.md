@@ -1,5 +1,7 @@
 ---
 id: "CAN-AGT-01"
+codename: "Commander"
+display_name: "Universal Orchestrator"
 name: "orchestrator"
 version: "1.0.0"
 battalion: "Command & Control"
