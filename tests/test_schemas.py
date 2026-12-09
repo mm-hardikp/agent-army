@@ -97,7 +97,7 @@ class TestCanonicalSchemas(unittest.TestCase):
                 skill_path = self.skills_dir / skill_ref / "SKILL.md"
                 self.assertTrue(skill_path.exists(), f"Agent '{agent_name}' references non-existent skill '{skill_ref}' at {skill_path}")
 
-        # Assert IDs match the exact approved CAN-AGT-01 through CAN-AGT-18 roster
+        # Assert IDs match the exact approved CAN-AGT-01 through CAN-AGT-19 roster
         self.assertEqual(seen_ids, expected_agents, "Mismatch in approved canonical agent roster IDs or names")
 
     def test_agent_schema_invalid_missing_field(self):
